@@ -38,14 +38,23 @@ This audit maps the requested DriveLyrics objective to current repository eviden
 | Lyrics source abstraction | `LyricsProvider` protocol with `MockLyricsProvider` and `LRCLIBLyricsProvider` |
 | CarPlay-safe glanceable surfaces | UI, widget, and Live Activity show title, artist, current lyric, next lyric, and progress without interactive driving controls |
 
-## Remaining Verification Required
+## Verification Evidence
 
-The following evidence is still missing because this Windows workspace does not have Swift, XcodeGen, or Xcode available:
+GitHub Actions now provides the macOS build evidence that was unavailable in the original Windows-only workspace.
 
-1. `bash scripts/verify-macos.sh` succeeds on macOS.
-2. `swift test` passes with the current Swift package.
-3. `xcodegen generate` creates `DriveLyrics.xcodeproj`.
-4. `xcodebuild -scheme DriveLyrics -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build` succeeds.
-5. Xcode signing/App Group setup is configured with real `DEVELOPMENT_TEAM`, `SPOTIFY_CLIENT_ID`, and `APP_GROUP_ID` values.
+| Check | Evidence |
+| --- | --- |
+| Windows static validation | GitHub Actions `Static Validation` passed on commit `c9d04f245eac41e21fd9c94e5156f388a620dad5`: https://github.com/dkaswan11/DriveLyrics/actions/runs/26909326741 |
+| macOS Swift/Xcode verification | GitHub Actions `iOS` passed on commit `c9d04f245eac41e21fd9c94e5156f388a620dad5`: https://github.com/dkaswan11/DriveLyrics/actions/runs/26909326680 |
+| `xcodegen generate` | Covered by `scripts/verify-macos.sh` in the passing `iOS` workflow |
+| `swift test` | Covered by `scripts/verify-macos.sh` in the passing `iOS` workflow |
+| unsigned iOS simulator build | Covered by `scripts/verify-macos.sh` in the passing `iOS` workflow |
 
-Do not mark the full objective complete until the macOS verification evidence above exists.
+## User Configuration Required
+
+The app still needs real account-specific configuration before a device/App Store-style run:
+
+1. Set `DEVELOPMENT_TEAM`.
+2. Set `SPOTIFY_CLIENT_ID`.
+3. Set `APP_GROUP_ID`.
+4. Create the matching Spotify redirect URI and Apple App Group entitlement in the relevant developer portals.
