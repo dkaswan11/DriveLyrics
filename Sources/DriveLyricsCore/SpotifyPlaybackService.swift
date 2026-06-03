@@ -44,7 +44,7 @@ public final class SpotifyPlaybackService: @unchecked Sendable {
 
         let payload = try JSONDecoder().decode(CurrentlyPlayingResponse.self, from: data)
         guard let item = payload.item else {
-            return PlaybackState(track: nil, progressMS: 0, isPlaying: payload.isPlaying)
+            return PlaybackState(track: nil, progressMS: payload.progressMS ?? 0, isPlaying: payload.isPlaying)
         }
 
         let artist = item.artists.map(\.name).joined(separator: ", ")

@@ -82,7 +82,7 @@ final class SpotifyAuthServiceTests: XCTestCase {
             XCTAssertEqual(request.httpMethod, "POST")
             XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/x-www-form-urlencoded")
 
-            let body = String(data: request.httpBody ?? Data(), encoding: .utf8) ?? ""
+            let body = request.formBodyString()
             XCTAssertTrue(body.contains("grant_type=authorization_code"))
             XCTAssertTrue(body.contains("code=callback-code"))
             XCTAssertTrue(body.contains("redirect_uri=drivelyrics%3A%2F%2Fspotify-auth"))
@@ -249,7 +249,7 @@ final class SpotifyAuthServiceTests: XCTestCase {
 
     func testValidAccessTokenRefreshesExpiredTokenAndPreservesRefreshTokenWhenOmitted() async throws {
         SpotifyAuthURLProtocolStub.requestHandler = { request in
-            let body = String(data: request.httpBody ?? Data(), encoding: .utf8) ?? ""
+            let body = request.formBodyString()
             XCTAssertTrue(body.contains("grant_type=refresh_token"))
             XCTAssertTrue(body.contains("refresh_token=old-refresh-token"))
 
@@ -353,6 +353,31 @@ final class SpotifyAuthServiceTests: XCTestCase {
         } catch {
             XCTFail("Expected missing refresh token, got \(error)")
         }
+    }
+}
+
+private extension URLRequest {
+    func formBodyString() -> String {
+        if let httpBody {
+            return String(data: httpBody, encoding: .utf8) ?? ""
+        }
+
+        guard let stream = httpBodyStream else { return "" }
+        stream.open()
+        defer { stream.close() }
+
+        var data = Data()
+        let bufferSize = 1024
+        let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bufferSize)
+        defer { buffer.deallocate() }
+
+        while stream.hasBytesAvailable {
+            let count = stream.read(buffer, maxLength: bufferSize)
+            if count <= 0 { break }
+            data.append(buffer, count: count)
+        }
+
+        return String(data: data, encoding: .utf8) ?? ""
     }
 }
 

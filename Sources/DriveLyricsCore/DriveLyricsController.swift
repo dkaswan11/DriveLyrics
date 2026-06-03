@@ -47,7 +47,7 @@ public final class DriveLyricsController: ObservableObject {
         tickerTask = Task { [weak self] in
             guard let self else { return }
             while !Task.isCancelled {
-                await self.refreshSyncedState()
+                self.refreshSyncedState()
                 try? await Task.sleep(for: .milliseconds(250))
             }
         }
