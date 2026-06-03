@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+.swiftpm/
+Config/BuildSettings.local.xcconfig
+DerivedData/
+DriveLyrics.xcodeproj/
+*.xcresult/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcshareddata/WorkspaceSettings.xcsettings
+Package.resolved

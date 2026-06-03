@@ -1,0 +1,6 @@
+// Copy this file to BuildSettings.local.xcconfig for local reference.
+// Keep real values out of source control.
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+APP_GROUP_ID = group.com.example.drivelyrics
+SPOTIFY_CLIENT_ID = your-spotify-client-id
